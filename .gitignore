@@ -1,0 +1,25 @@
+# === Catkin build artifacts ===
+ros_ws/build/
+ros_ws/devel/
+ros_ws/logs/
+
+# === IDE ===
+.vscode/
+.idea/
+*.code-workspace
+
+# === OS ===
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+
+# === Python ===
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+
+# === acados generated code ===
+c_generated_code/

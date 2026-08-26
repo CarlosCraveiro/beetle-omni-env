@@ -1,0 +1,4 @@
+[submodule "ros_ws/src/jsk_aerial_robot_dev"]
+	path = ros_ws/src/jsk_aerial_robot_dev
+	url = git@github.com:AnnaVrg/jsk_aerial_robot_dev.git
+	branch = develop/MPC_tilt_mt

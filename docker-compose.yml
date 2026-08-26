@@ -1,0 +1,67 @@
+###############################################################################
+# Beetle-Art-Omni — Docker Compose (Simulation)
+#
+# Volumes:
+#   - Source code (bind mount)  → edit locally, see changes inside container
+#   - build/devel/logs (named) → persist catkin build cache across restarts
+#
+# GPU: NVIDIA RTX 2080 SUPER via nvidia-container-toolkit
+# Display: X11 forwarding for Gazebo / RViz
+#
+# NOTE: wstool third-party deps (aerial_robot_3rdparty, kalman_filter, etc.)
+#       are baked into the image. They are pinned to specific commits and
+#       rarely change. Rebuild the image if you need to update them.
+###############################################################################
+
+services:
+  beetle_omni:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: beetle_omni_sim:latest
+    container_name: beetle_omni_sim
+
+    # -- Networking --
+    network_mode: host
+
+    # -- Interactive shell --
+    stdin_open: true
+    tty: true
+
+    # -- Environment --
+    environment:
+      - DISPLAY=${DISPLAY:-:0}
+      - QT_X11_NO_MITSHM=1
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - ROS_DISTRO=one
+
+    # -- GPU (NVIDIA) --
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu, utility, compute, graphics, display]
+
+    # -- Volumes --
+    volumes:
+      # ── Source code: bind mount so you can edit locally ──
+      - ./ros_ws/src/jsk_aerial_robot_dev:/root/ros_ws/src/jsk_aerial_robot_dev
+
+      # ── Catkin build cache: named volumes to avoid recompilation ──
+      - catkin_build:/root/ros_ws/build
+      - catkin_devel:/root/ros_ws/devel
+      - catkin_logs:/root/ros_ws/logs
+
+      # ── X11 socket for GUI (Gazebo, RViz) ──
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+
+    # -- Default command --
+    command: bash
+
+volumes:
+  catkin_build:
+  catkin_devel:
+  catkin_logs:

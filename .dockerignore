@@ -1,0 +1,18 @@
+# Build artifacts (will be in named volumes, not in build context)
+ros_ws/build/
+ros_ws/devel/
+ros_ws/logs/
+
+# Git internals (large, not needed for build)
+**/.git/
+**/.gitmodules
+
+# IDE
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
+*.swp
+*.swo
+*~
